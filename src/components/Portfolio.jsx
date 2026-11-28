@@ -2,7 +2,8 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ProjectCard from "./ProjectCard";
 import ShipMap from "./ShipMap";
-import { ART_POS } from "../lib/artSvg";
+import Reveal from "./Reveal";
+import Typewriter from "./Typewriter";
 import posScreenshot from "../assets/edioula-pos-dashboard.webp";
 
 function List({ items }) {
@@ -20,6 +21,17 @@ function List({ items }) {
   );
 }
 
+function TechGroup({ title, children }) {
+  return (
+    <div>
+      <h3 className="mb-[14px] font-condensed text-xl font-semibold text-ink-soft">
+        {title}
+      </h3>
+      {children}
+    </div>
+  );
+}
+
 function IntroSection({ t }) {
   return (
     <section
@@ -27,16 +39,30 @@ function IntroSection({ t }) {
       className="px-[clamp(20px,5vw,64px)] pb-[clamp(64px,9vw,120px)] pt-[clamp(56px,8vw,110px)]"
     >
       <div className="mx-auto max-w-[1100px]">
-        <p className="mb-5 text-lg text-ink-soft">{t.role}</p>
+        <p className="rise mb-5 text-lg text-ink-soft">{t.role}</p>
 
         <h1 className="font-condensed text-[clamp(52px,11vw,132px)] font-bold leading-[0.9] tracking-[-0.02em]">
-          Mamadou
-          <br />
-          Dian Sow 
+          <span className="block overflow-hidden">
+            <span className="line-in block" style={{ animationDelay: "100ms" }}>
+              Mamadou
+            </span>
+          </span>
+          <span className="block overflow-hidden">
+            <span className="line-in block" style={{ animationDelay: "230ms" }}>
+              Dian Sow
+            </span>
+          </span>
         </h1>
 
+        <p
+          className="rise mt-6 min-h-[1.3em] font-condensed text-[clamp(22px,2.8vw,34px)] font-semibold text-brand-red"
+          style={{ animationDelay: "500ms" }}
+        >
+          <Typewriter words={t.roles} />
+        </p>
+
         <div className="mt-[clamp(32px,5vw,64px)] grid grid-cols-1 items-start gap-[clamp(28px,6vw,80px)] min-[820px]:grid-cols-[1.35fr_1fr]">
-          <div>
+          <div className="rise" style={{ animationDelay: "650ms" }}>
             <p className="mb-5 max-w-[30ch] font-condensed text-[clamp(22px,2.6vw,30px)] font-semibold leading-[1.25]">
               {t.lead}
             </p>
@@ -44,12 +70,18 @@ function IntroSection({ t }) {
             <p className="m-0 max-w-[56ch] text-ink-soft">{t.about}</p>
           </div>
 
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-line pt-5">
+          <dl
+            className="rise grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-line pt-5"
+            style={{ animationDelay: "800ms" }}
+          >
             <dt className="text-[15px] text-ink-soft">{t.fStudy}</dt>
             <dd className="m-0">{t.fStudyV}</dd>
 
             <dt className="text-[15px] text-ink-soft">{t.fPlace}</dt>
-            <dd className="m-0">Bremen</dd>
+            <dd className="m-0">{t.cPlace}</dd>
+
+            <dt className="text-[15px] text-ink-soft">{t.availability}</dt>
+            <dd className="m-0">{t.availabilityV}</dd>
 
             <dt className="text-[15px] text-ink-soft">{t.fLang}</dt>
             <dd className="m-0">
@@ -67,6 +99,8 @@ function IntroSection({ t }) {
 }
 
 function TechSection({ t }) {
+  const [mainFramework, ...otherFrameworks] = t.tFwV;
+
   return (
     <section
       id="tech"
@@ -78,53 +112,54 @@ function TechSection({ t }) {
         </h2>
 
         <div className="grid grid-cols-1 gap-[clamp(24px,4vw,56px)] min-[560px]:grid-cols-2 min-[900px]:grid-cols-3">
-          <div>
-            <h3 className="mb-[14px] font-condensed text-xl font-semibold text-ink-soft">
-              {t.tLang}
-            </h3>
+          <TechGroup title={t.tLang}>
+            <List items={t.tLangV} />
+          </TechGroup>
 
-            <List
-              items={["Java", "JavaScript", "HTML", "CSS (Tailwind)", "Bash"]}
-            />
-          </div>
+          <TechGroup title={t.tData}>
+            <List items={t.tDataV} />
+          </TechGroup>
 
-          <div>
-            <h3 className="mb-[14px] font-condensed text-xl font-semibold text-ink-soft">
-              {t.tData}
-            </h3>
-
-            <List items={["SQL", "NoSQL (Firebase Firestore)"]} />
-          </div>
-
-          <div>
-            <h3 className="mb-[14px] font-condensed text-xl font-semibold text-ink-soft">
-              {t.tFw}
-            </h3>
-
+          <TechGroup title={t.tFw}>
             <ul className="m-0 list-none p-0">
               <li className="flex items-center gap-3 border-t border-line py-3 font-condensed text-[34px] font-bold leading-[1.1]">
                 <i className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-red" />
-                React.js
+                {mainFramework}
               </li>
             </ul>
 
-            <div className="mt-[26px]">
-              <h3 className="mb-[14px] font-condensed text-xl font-semibold text-ink-soft">
-                {t.tBasic}
-              </h3>
+            <ul className="m-0 list-none p-0">
+              {otherFrameworks.map((item) => (
+                <li
+                  key={item}
+                  className="border-t border-line py-[7px] text-lg"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </TechGroup>
 
-              <ul className="m-0 list-none p-0">
-                {["Express.js", "Spring Boot", "Git", t.tLinux].map((item) => (
-                  <li
-                    key={item}
-                    className="border-t border-line py-[7px] text-base text-ink-soft"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <TechGroup title={t.tAI}>
+            <List items={t.tAIV} />
+          </TechGroup>
+
+          <TechGroup title={t.tDevops}>
+            <List items={t.tDevopsV} />
+          </TechGroup>
+
+          <TechGroup title={t.tBasic}>
+            <ul className="m-0 list-none p-0">
+              {[...t.tLinuxV, ...t.tNetV].map((item) => (
+                <li
+                  key={item}
+                  className="border-t border-line py-[7px] text-base text-ink-soft"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </TechGroup>
         </div>
       </div>
     </section>
@@ -143,41 +178,60 @@ function ProjectsSection({ t }) {
         </h2>
 
         <div>
+          {/* 1. POS-System */}
           <ProjectCard
             title={t.p1t}
             subtitle={t.p1s}
             description={t.p1d}
-            tags={["React", "Express.js"]}
+            tags={t.p1Stack}
           >
-                  <a
-          href="https://pos.edioula.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative block overflow-hidden rounded-md bg-paper-2 leading-none outline-none"
-          aria-label={t.p1Preview}
-        >
-          <img
-            src={posScreenshot}
-            alt={t.p1ImageAlt}
-            className="block h-auto w-full transition duration-300 group-hover:scale-[1.02]"
-            loading="lazy"
-          />
+            <a
+              href="https://pos.edioula.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative block overflow-hidden rounded-md bg-paper-2 leading-none outline-none"
+              aria-label={t.p1Preview}
+            >
+              <img
+                src={posScreenshot}
+                alt={t.p1ImageAlt}
+                className="block h-auto w-full transition duration-300 group-hover:scale-[1.02]"
+                loading="lazy"
+              />
 
-          <span className="absolute bottom-4 right-4 rounded bg-brand-red px-3 py-2 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
-            {t.p1Preview} <span aria-hidden="true">↗</span>
-          </span>
-</a>
+              <span className="absolute bottom-4 right-4 rounded bg-brand-red px-3 py-2 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
+                {t.p1Preview} <span aria-hidden="true">↗</span>
+              </span>
+            </a>
           </ProjectCard>
 
+          {/* 2. KI-Verkaufs- und Support-Agent */}
           <ProjectCard
             flip
+            title={t.p3t}
+            subtitle={t.p3s}
+            description={t.p3d}
+            tags={t.p3Stack}
+          />
+
+          {/* 3. Schiffsdaten */}
+          <ProjectCard
             title={t.p2t}
             subtitle={t.p2s}
             description={t.p2d}
-            tags={["Bash (CGI)", "HTML", "CSS", "Leaflet", "gnuplot", "LaTeX"]}
+            tags={t.p2Stack}
           >
             <ShipMap />
           </ProjectCard>
+
+          {/* 4. Klausurverwaltung */}
+          <ProjectCard
+            flip
+            title={t.p4t}
+            subtitle={t.p4s}
+            description={t.p4d}
+            tags={t.p4Stack}
+          />
 
           <a
             href="https://github.com/dianssow"
@@ -250,13 +304,13 @@ function PathSection({ t }) {
 
             <ol className="m-0 ml-[22px] list-none border-l-2 border-line p-0">
               <TimelineItem
-                time="2018 – 2021"
+                time={t.s1time}
                 title={t.s1t}
                 description={t.s1d}
               />
 
               <TimelineItem
-                time="2021 – 2022"
+                time={t.s2time}
                 title={t.s2t}
                 description={t.s2d}
               />
@@ -286,11 +340,15 @@ function ContactSection({ t }) {
           {t.hContact}
         </h2>
 
+        <p className="mt-4 max-w-[56ch] text-ink-soft">
+          {t.availabilityText}
+        </p>
+
         <a
-          href="mailto:mamadoudianssow2003@gmail.com"
+          href={`mailto:${t.cEmail}`}
           className="my-5 block break-all font-condensed text-[clamp(22px,4.6vw,50px)] font-bold leading-[1.1] underline decoration-brand-red decoration-[3px] underline-offset-8 transition hover:text-brand-red"
         >
-          mamadoudianssow2003@gmail.com
+          {t.cEmail}
         </a>
 
         <div className="flex flex-wrap gap-x-8 gap-y-2">
@@ -310,23 +368,28 @@ function ContactSection({ t }) {
   );
 }
 
-export default function Portfolio({
-  t,
-  lang,
-  setLang,
-  onReplayTop,
-}) {
+export default function Portfolio({ t, lang, setLang }) {
   return (
     <main id="portfolio">
       <Navbar t={t} lang={lang} setLang={setLang} />
 
-     <IntroSection t={t} /> 
-      <TechSection t={t} />
-      <ProjectsSection t={t} />
-      {/* <PathSection t={t} /> */} 
-      <ContactSection t={t} /> 
+      <IntroSection t={t} />
 
-      <Footer t={t} onReplayTop={onReplayTop} />
+      <Reveal>
+        <TechSection t={t} />
+      </Reveal>
+
+      <Reveal>
+        <ProjectsSection t={t} />
+      </Reveal>
+
+      {/* <PathSection t={t} /> */}
+
+      <Footer t={t} />
+      <Reveal>
+        <ContactSection t={t} />
+      </Reveal>
+
     </main>
   );
 }

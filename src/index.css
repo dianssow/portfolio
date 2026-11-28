@@ -84,3 +84,70 @@ a {
   outline: 2px solid var(--color-brand-red);
   outline-offset: 3px;
 }
+
+
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes line-in {
+  from { transform: translateY(105%); }
+  to   { transform: none; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.rise    { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.line-in { animation: line-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  background: var(--color-brand-red);
+  animation: blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .line-in, .caret { animation: none; }
+}
+
+
+:root {
+  --glow: rgba(27, 40, 48, 0.1);       /* ombre légère (couleur du texte) */
+  --glow-edge: rgba(27, 40, 48, 0);    /* même couleur, 100 % transparente */
+}
+
+:root.dark {
+  --glow: rgba(255, 255, 255, 0.08);
+  --glow-edge: rgba(255, 255, 255, 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --glow: rgba(255, 255, 255, 0.08);
+    --glow-edge: rgba(255, 255, 255, 0);
+  }
+}
+
+.spot {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+  background: radial-gradient(
+    380px circle at var(--sx, -999px) var(--sy, -999px),
+    var(--glow),
+    var(--glow-edge) 70%
+  );
+}
+
+@media (hover: none) {
+  .spot { display: none; }
+}

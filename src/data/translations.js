@@ -86,8 +86,8 @@ export const translations = {
     hProj: "Projekte",
  
     p1t: "POS-System",
-    p1s: "Multi-Tenant-Webanwendung, Teamarbeit an der Hochschule",
-    p1d: "Eine online bereitgestellte Multi-Tenant-POS-Anwendung, ein komplettes Kassensystem zur Verwaltung von Produkten, Kunden und Verkäufen. Sie enthält eine Kassenoberfläche unter pos.edioula.com sowie ein Admin-Portal unter admin.edioula.com. Das Frontend verwendet React, das Backend Node.js/Express mit Firebase. Das Bild zeigt nur Testdaten, keine echten Kundendaten.",
+    p1s: "Multi-Tenant-Webanwendung",
+    p1d: "Eine online bereitgestellte Multi-Tenant-POS-Anwendung, ein komplettes Kassensystem zur Verwaltung von Produkten, Kunden und Verkäufen. Sie enthält eine Kassenoberfläche unter pos.edioula.com sowie ein Admin-Portal unter admin.edioula.com. Das Frontend verwendet React, das Backend Node.js/Express mit Firebase.App im Production, eingeschränkter Zugriff. Das Bild zeigt nur Testdaten, keine echten Kundendaten.",
     p1Stack: ["React", "Node.js", "Express", "Firebase"],
     p1ImageAlt:
       "Edioula-Kassenoberfläche mit Kategorien, Produkten und Warenkorb",
@@ -229,8 +229,8 @@ export const translations = {
     hProj: "Projets",
  
     p1t: "Système de caisse (POS)",
-    p1s: "Application web multi-tenant, travail d’équipe à l’école",
-    p1d: "Une application POS multi-tenant déployée en ligne, un système de caisse complet pour gérer les produits, les clients et les ventes. Elle comprend une interface de caisse sur pos.edioula.com et une interface d’administration sur admin.edioula.com. Le frontend utilise React, le backend Node.js/Express avec Firebase. Cette image ne montre que des données de test.",
+    p1s: "Application web multi-tenant",
+    p1d: "Une application POS multi-tenant déployée en ligne, un système de caisse complet pour gérer les produits, les clients et les ventes. Elle comprend une interface de caisse sur pos.edioula.com et une interface d’administration sur admin.edioula.com. Le frontend utilise React, le backend Node.js/Express avec Firebase.App en production,accès limité. Cette image ne montre que des données de test.",
     p1Stack: ["React", "Node.js", "Express", "Firebase"],
     p1ImageAlt:
       "Interface du système de caisse Edioula avec catégories, produits et panier de vente.",
@@ -373,8 +373,8 @@ export const translations = {
     hProj: "Projects",
  
     p1t: "Point-of-Sale System",
-    p1s: "Multi-tenant web application, university team project",
-    p1d: "A live multi-tenant POS application, a complete point-of-sale system for managing products, customers, and sales. It includes a point-of-sale interface at pos.edioula.com and an administration portal at admin.edioula.com. The frontend uses React and the backend uses Node.js/Express with Firebase. The image shows test data only.",
+    p1s: "Multi-tenant web application",
+    p1d: "A live multi-tenant POS application, a complete point-of-sale system for managing products, customers, and sales. It includes a point-of-sale interface at pos.edioula.com and an administration portal at admin.edioula.com. The frontend uses React and the backend uses Node.js/Express with Firebase.App in production, limited access.The image shows test data only.",
     p1Stack: ["React", "Node.js", "Express", "Firebase"],
     p1Live: "Open POS",
     p1Admin: "Open admin portal",

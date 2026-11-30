@@ -1,16 +1,16 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
-@theme {
-  --color-paper: #eceff0;
-  --color-paper-2: #dfe5e8;
-  --color-ink: #1b2830;
-  --color-ink-soft: #485860;
-  --color-line: #c3ccd1;
-  --color-brand-red: #d81f16;
+@theme static {
+  --color-paper: #12191e;
+  --color-paper-2: #1a242b;
+  --color-ink: #e7ecee;
+  --color-ink-soft: #a3b1b8;
+  --color-line: #2b3941;
+  --color-brand-red: #ff5047;
   --color-wall: #27373f;
-  --color-water: #cddbe1;
-  --color-land: #eef0eb;
+  --color-water: #1b2a33;
+  --color-land: #26353d;
 
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-condensed:
@@ -20,33 +20,13 @@
 }
 
 :root {
+  color-scheme: dark;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-}
 
-:root.dark {
-  --color-paper: #12191e;
-  --color-paper-2: #1a242b;
-  --color-ink: #e7ecee;
-  --color-ink-soft: #a3b1b8;
-  --color-line: #2b3941;
-  --color-brand-red: #ff5047;
-  --color-water: #1b2a33;
-  --color-land: #26353d;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --color-paper: #12191e;
-    --color-paper-2: #1a242b;
-    --color-ink: #e7ecee;
-    --color-ink-soft: #a3b1b8;
-    --color-line: #2b3941;
-    --color-brand-red: #ff5047;
-    --color-water: #1b2a33;
-    --color-land: #26353d;
-  }
+  --glow: rgba(255, 255, 255, 0.08);
+  --glow-edge: rgba(255, 255, 255, 0);
 }
 
 *,
@@ -58,13 +38,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: env(safe-area-inset-top, 0px);
+  background: var(--color-paper, #12191e);
 }
 
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-paper, #12191e);
+  color: var(--color-ink, #e7ecee);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
@@ -84,8 +65,6 @@ a {
   outline: 2px solid var(--color-brand-red);
   outline-offset: 3px;
 }
-
-
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
@@ -114,24 +93,6 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .rise, .line-in, .caret { animation: none; }
-}
-
-
-:root {
-  --glow: rgba(27, 40, 48, 0.1);       /* ombre légère (couleur du texte) */
-  --glow-edge: rgba(27, 40, 48, 0);    /* même couleur, 100 % transparente */
-}
-
-:root.dark {
-  --glow: rgba(255, 255, 255, 0.08);
-  --glow-edge: rgba(255, 255, 255, 0);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --glow: rgba(255, 255, 255, 0.08);
-    --glow-edge: rgba(255, 255, 255, 0);
-  }
 }
 
 .spot {

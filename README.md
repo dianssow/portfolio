@@ -94,12 +94,6 @@ Deployments automatisiert mit **AWS CodePipeline, CodeBuild und CodeDeploy**, Co
 
 ## Aktuell am Lernen
 
-- Vertiefung von RAG und RRF
-- CI/CD mit automatisierten Tests
-- AWS Certified Cloud Practitioner
-
-## Aktuell am Lernen
-
 - RAG,RRF,CI/CD 
 ## Kontakt
 
